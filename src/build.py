@@ -16,7 +16,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 from urllib.parse import parse_qsl, urljoin, urlsplit
 
 
-USER_AGENT = "China-IPTV-Aggregator/1.0 (+https://github.com/)"
+USER_AGENT = "Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 ATTRIBUTE_RE = re.compile(r'([\w-]+)="([^"]*)"')
 SPACE_RE = re.compile(r"\s+")
 
@@ -113,12 +113,16 @@ def probe_stream(url: str, timeout: int = 8, min_speed_kbps: int = 1000) -> Prob
                 if size:
                     width, height = (int(value) for value in size.split("x", 1))
                     pixels = width * height
+                codecs_match = re.search(r'CODECS="([^"]*)"', line, re.I)
+                codecs = codecs_match.group(1).casefold() if codecs_match else ""
+                if any(c in codecs for c in ("hvc1", "hev1", "hevc", "av01", "vp09")):
+                    continue  # many TVs cannot decode HEVC/AV1 HLS
                 bandwidth_match = re.search(r"BANDWIDTH=(\d+)", line, re.I)
                 bandwidth = int(bandwidth_match.group(1)) if bandwidth_match else 0
                 if target:
                     variants.append((pixels, bandwidth, size, target))
             if not variants:
-                return ProbeResult(False, final_url, reason="主播放列表没有变体")
+                return ProbeResult(False, final_url, reason="主播放列表没有电视可解码的变体")
             _, _, resolution, variant_path = max(variants)
             payload, final_url, _ = _get_bytes(urljoin(final_url, variant_path), timeout)
             text = decode_payload(payload)
@@ -139,6 +143,10 @@ def probe_stream(url: str, timeout: int = 8, min_speed_kbps: int = 1000) -> Prob
             segment, _, elapsed = _get_bytes(urljoin(final_url, segment_path), timeout)
             if not segment:
                 return ProbeResult(False, final_url, reason="媒体分片为空")
+            is_ts = segment[0:1] == b"\x47" and (len(segment) < 189 or segment[188:189] == b"\x47")
+            is_fmp4 = len(segment) > 8 and segment[4:8] in (b"ftyp", b"styp", b"moof")
+            if not (is_ts or is_fmp4):
+                return ProbeResult(False, final_url, reason="媒体分片不是 TS/fMP4")
             downloaded += len(segment)
             segment_seconds += elapsed
         speed_kbps = round(downloaded * 8 / max(segment_seconds, 0.001) / 1000)
@@ -259,6 +267,7 @@ def select_verified(candidates: Iterable[VerifiedEntry], per_channel: int = 3) -
         ranked = sorted(
             grouped[key],
             key=lambda item: (
+                0 if item.entry.url.casefold().startswith("https://") else 1,
                 -item.probe.speed_kbps,
                 -_resolution_pixels(item.probe.resolution),
                 item.probe.latency_ms,
@@ -394,6 +403,51 @@ def _probe_candidates(
     return verified
 
 
+def _media_sequence(text: str) -> Optional[int]:
+    match = re.search(r"#EXT-X-MEDIA-SEQUENCE:(\d+)", text)
+    return int(match.group(1)) if match else None
+
+
+def _last_segment(text: str) -> str:
+    segments = [l.strip() for l in text.replace("\r", "").split("\n")
+                if l.strip() and not l.lstrip().startswith("#")]
+    return segments[-1] if segments else ""
+
+
+def recheck_freshness(selected: List[VerifiedEntry], timeout: int, workers: int,
+                      wait_seconds: int = 7) -> List[VerifiedEntry]:
+    """Drop streams whose playlist stopped advancing (dead but still served)."""
+    def snapshot(item: VerifiedEntry):
+        try:
+            payload, final_url, _ = _get_bytes(item.entry.url, timeout)
+            text = decode_payload(payload)
+            if "#EXT-X-STREAM-INF:" in text:
+                lines = [l.strip() for l in text.replace("\r", "").split("\n")]
+                target = next((l for l in lines if l and not l.startswith("#")), "")
+                if target:
+                    payload, final_url, _ = _get_bytes(urljoin(final_url, target), timeout)
+                    text = decode_payload(payload)
+            return (_media_sequence(text), _last_segment(text))
+        except Exception:
+            return None
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        first = list(ex.map(snapshot, selected))
+    time.sleep(wait_seconds)
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        second = list(ex.map(snapshot, selected))
+    kept = []
+    for item, a, b in zip(selected, first, second):
+        if a is None or b is None:
+            continue
+        if a[0] is not None and b[0] is not None and b[0] <= a[0] and a[1] == b[1]:
+            continue
+        if a[0] is None and a[1] and a[1] == b[1]:
+            continue
+        kept.append(item)
+    print("[CHECK] 新鲜度复检 {} -> {} 条".format(len(selected), len(kept)), flush=True)
+    return kept
+
+
 def _entry_with_quality(verified: VerifiedEntry) -> Entry:
     attrs = verified.entry.attr_dict()
     attrs["x-latency-ms"] = str(verified.probe.latency_ms)
@@ -444,7 +498,7 @@ def build(
     if not entries:
         raise RuntimeError("过滤后没有可写入的中国大陆频道")
     verified = _probe_candidates(entries, timeout, workers, candidate_limit, min_speed_kbps)
-    selected = select_verified(verified, per_channel=per_channel)
+    selected = recheck_freshness(select_verified(verified, per_channel=per_channel), timeout, workers)
     if not selected:
         raise RuntimeError("没有直播源通过连续媒体分片验证")
     rendered_entries = [_entry_with_quality(item) for item in selected]

@@ -77,8 +77,8 @@ class BuildTests(unittest.TestCase):
                         "application/vnd.apple.mpegurl",
                         b"#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\n/expired1.ts\n#EXTINF:4,\n/expired2.ts\n#EXTINF:4,\n/seg1.ts\n#EXTINF:4,\n/seg2.ts\n",
                     ),
-                    "/seg1.ts": ("video/mp2t", b"A" * 32768),
-                    "/seg2.ts": ("video/mp2t", b"B" * 32768),
+                    "/seg1.ts": ("video/mp2t", (b"\x47" + b"A" * 187) * 175),
+                    "/seg2.ts": ("video/mp2t", (b"\x47" + b"B" * 187) * 175),
                     "/slow1.ts": ("video/mp2t", b"S" * 512),
                     "/slow2.ts": ("video/mp2t", b"T" * 512),
                 }
