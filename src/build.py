@@ -29,6 +29,12 @@ BLOCKED_TEXT = (
     "韩国", "日本", "美国", "英国", "法国", "德国", "俄罗斯", "海外",
     "nhk", "abn china", "angel tv", "ando tv", "tv brics",
     "更新时间", "维护时间", "维护内容", "温馨提示", "免费订阅", "请勿贩卖",
+    # Taiwan broadcasters whose channel names do not contain 台湾
+    "三立", "东森", "東森", "中天", "八大", "公视", "公視", "民视", "民視",
+    "纬来", "緯來", "靖天", "靖洋", "龙华", "龍華", "龙祥", "龍祥", "华视",
+    "華視", "台视", "台視", "中视", "中視", "非凡", "年代", "壹电视", "壹電視",
+    "镜电视", "鏡電視", "寰宇", "好消息", "大爱", "大愛", "人间卫视", "人間衛視",
+    "tvbs", "set tv", "ebc", "cti tv", "gala tv", "pts", "ftv", "videoland",
 )
 
 BLOCKED_NAMES = {"j2", "cna", "home plus"}
@@ -156,6 +162,15 @@ def probe_stream(url: str, timeout: int = 8, min_speed_kbps: int = 1000) -> Prob
         return ProbeResult(False, url, reason=str(error))
 
 
+def probe_stream_with_retry(url: str, timeout: int = 8, min_speed_kbps: int = 1000) -> ProbeResult:
+    result = probe_stream(url, timeout, min_speed_kbps)
+    if result.ok:
+        return result
+    # One retry separates transient failures from dead streams; a stream that
+    # fails twice (403, timeout, non-HLS body) is excluded from the output.
+    return probe_stream(url, timeout, min_speed_kbps)
+
+
 def decode_payload(payload: bytes) -> str:
     for encoding in ("utf-8-sig", "gb18030", "big5"):
         try:
@@ -272,6 +287,9 @@ def is_mainland(entry: Entry) -> bool:
     country = attrs.get("tvg-country", "").strip().upper()
     if country and country not in {"CN", "CHN"}:
         return False
+    tvg_id = attrs.get("tvg-id", "").casefold()
+    if re.search(r"\.(tw|hk|mo)(@|$)", tvg_id):
+        return False
     return bool(entry.name.strip() and entry.url.strip())
 
 
@@ -354,7 +372,7 @@ def _probe_candidates(
     print("[CHECK] 开始验证 {} 个候选".format(len(candidates)), flush=True)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
         futures = {
-            executor.submit(probe_stream, entry.url, timeout, min_speed_kbps): entry
+            executor.submit(probe_stream_with_retry, entry.url, timeout, min_speed_kbps): entry
             for entry in candidates
         }
         for future in as_completed(futures):
