@@ -3,8 +3,6 @@
 https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="BaichengTV.cn@SD" tvg-logo="https://www.tvchinese.net/uploads/tv/baicheng.jpg" x-latency-ms="1492" x-speed-kbps="1947",Baicheng TV [Geo-blocked]
 https://stream2.jlntv.cn/baicheng1/sd/live.m3u8
-#EXTINF:-1 group-title="地方台" tvg-id="BeijingSatelliteTV.cn@HD" tvg-logo="https://i.imgur.com/vsktAez.png" x-latency-ms="5061" x-speed-kbps="1514",Beijing Satellite TV HD (1080p)
-http://go.bkpcp.top/mg/bjws
 #EXTINF:-1 group-title="央视" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV4K.png" tvg-name="CCTV4K" x-latency-ms="132" x-speed-kbps="19390",CCTV4K
 http://192.151.150.154/live/cctv4k.m3u8
 #EXTINF:-1 group-title="央视" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV4K.png" tvg-name="CCTV4K" x-latency-ms="132" x-speed-kbps="18809",CCTV4K
@@ -43,8 +41,6 @@ http://38.75.136.137:98/gslb/dsdqbv/cctv13hd.m3u8?auth=test20251009
 http://74.91.26.218:82/live/cctv13hd.m3u8
 #EXTINF:-1 group-title="央视" tvg-id="CCTV-13" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-13.png" tvg-name="CCTV-13" x-latency-ms="189" x-speed-kbps="18208",CCTV-13
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv13hd
-#EXTINF:-1 group-title="央视" tvg-id="CCTV13.cn@HD" tvg-logo="https://i.imgur.com/6MTar6J.png" x-latency-ms="5830" x-speed-kbps="2159",CCTV-13 HD (1080p)
-http://go.bkpcp.top/mg/cctv13
 #EXTINF:-1 group-title="央视" tvg-id="CCTV-14" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-14.png" tvg-name="CCTV-14" x-latency-ms="124" x-speed-kbps="19421",CCTV-14
 http://198.204.228.26/live/cctv14hd.m3u8
 #EXTINF:-1 group-title="央视" tvg-id="CCTV-14" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-14.png" tvg-name="CCTV-14" x-latency-ms="126" x-speed-kbps="19245",CCTV-14
@@ -229,8 +225,6 @@ http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub
 http://198.204.228.26/live/ssws.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%89%E7%AB%8B%E6%88%8F%E5%89%A7.png" tvg-name="三立戏剧" x-latency-ms="314" x-speed-kbps="2326",三立戏剧
 http://61.221.215.25:8800/hls/41/index.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%89%E7%AB%8B%E7%BB%BC%E5%90%88%E5%8F%B0.png" tvg-name="三立综合台" x-latency-ms="1563" x-speed-kbps="3743",三立综合台
-https://hrtv.118138.xyz/hr/5LiJ56uL57u85ZCI.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%89%E7%AB%8B%E7%BB%BC%E5%90%88%E5%8F%B0.png" tvg-name="三立综合台" x-latency-ms="156" x-speed-kbps="1400",三立综合台
 http://4gtv.cnlive.club/channel/45c7d3e3/index.m3u8?q=1782639885837
 #EXTINF:-1 group-title="地方台" tvg-id="上虞文化影院" tvg-logo="https://livecdn.zbds.org/logo/上虞文化影院.png" tvg-name="上虞文化影院" x-latency-ms="3221" x-speed-kbps="1421",上虞文化影院
@@ -257,8 +251,6 @@ http://120.76.248.139/live/bfgd/4200000483.m3u8
 http://38.75.136.137:98/gslb/dsdqpub/dfwshd.m3u8?auth=testpub
 #EXTINF:-1 group-title="卫视" tvg-id="东方卫视" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视.png" tvg-name="东方卫视" x-latency-ms="957" x-speed-kbps="2414",东方卫视
 http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%9C%E6%A3%AE%E5%B9%BC%E5%B9%BC%E5%8F%B0.png" tvg-name="东森幼幼台" x-latency-ms="3677" x-speed-kbps="8077",东森幼幼台
-http://62.210.89.250:24696/?id=c1e9f8f44748a771
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%9C%E6%A3%AE%E6%96%B0%E9%97%BB%E5%8F%B0.png" tvg-name="东森新闻台" x-latency-ms="131" x-speed-kbps="1704",东森新闻台
 http://4gtv.cnlive.club/channel/n5ca63a3a/index.m3u8?q=1782639885837
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%9C%E6%A3%AE%E7%94%B5%E5%BD%B1%E5%8F%B0.png" tvg-name="东森电影台" x-latency-ms="577" x-speed-kbps="1910",东森电影台
@@ -273,8 +265,6 @@ https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
 http://l.cztvcloud.com/channels/lantian/SXdongyang1/720p.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="中国蓝新闻" tvg-logo="https://www.xn--rgv465a.top/tvlogo/中国蓝新闻.png" tvg-name="中国蓝新闻" x-latency-ms="622" x-speed-kbps="2030",中国蓝新闻
 http://ali-m-l.cztv.com/channels/lantian/channel009/1080p.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%AD%E5%A4%A9%E5%A8%B1%E4%B9%90%E5%8F%B0.png" tvg-name="中天娱乐台" x-latency-ms="3789" x-speed-kbps="5430",中天娱乐台
-http://62.210.89.250:24696/?id=982c5ba95b8b714d
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%AD%E5%A4%A9%E5%A8%B1%E4%B9%90%E5%8F%B0.png" tvg-name="中天娱乐台" x-latency-ms="1003" x-speed-kbps="2188",中天娱乐台
 https://hrtv.118138.xyz/hr/5Lit5aSp5aix5LmQ.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%AD%E5%A4%A9%E6%96%B0%E9%97%BB%E5%8F%B0.png" tvg-name="中天新闻台" x-latency-ms="124" x-speed-kbps="1644",中天新闻台
@@ -299,8 +289,6 @@ http://192.151.150.154/live/ynwshd.m3u8
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd
 #EXTINF:-1 group-title="地方台" tvg-id="云和新闻综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/云和新闻综合.png" tvg-name="云和新闻综合" x-latency-ms="3663" x-speed-kbps="1594",云和新闻综合
 http://l.cztvcloud.com/channels/lantian/SXyunhe1/720p.m3u8?zzhed
-#EXTINF:-1 group-title="地方台" tvg-id="云霄综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/云霄综合.png" tvg-name="云霄综合" x-latency-ms="620" x-speed-kbps="1430",云霄综合
-http://live.zzyxxw.com:85/live/xwzh.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%94%E6%98%9F%E4%BD%93%E8%82%B2.png" tvg-name="五星体育" x-latency-ms="141" x-speed-kbps="19379",五星体育
 http://38.75.136.137:98/gslb/dsdqpub/wxtyhd.m3u8?auth=testpub
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%BA%94%E6%98%9F%E4%BD%93%E8%82%B2.png" tvg-name="五星体育" x-latency-ms="122" x-speed-kbps="18728",五星体育
@@ -315,24 +303,12 @@ https://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8
 http://l.cztvcloud.com/channels/lantian/SXyuhang3/720p.m3u8?zzhed
 #EXTINF:-1 group-title="地方台" tvg-id="杭州余杭综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/余杭综合.png" tvg-name="余杭综合" x-latency-ms="2573" x-speed-kbps="1590",余杭综合
 http://l.cztvcloud.com/channels/lantian/SXyuhang1/720p.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AB%E5%A4%A7%E5%A8%B1%E4%B9%90%E5%8F%B0.png" tvg-name="八大娱乐台" x-latency-ms="4941" x-speed-kbps="5466",八大娱乐台
-http://62.210.89.250:24696/?id=2ca3df55a33c421d
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AB%E5%A4%A7%E6%88%8F%E5%89%A7%E5%8F%B0.png" tvg-name="八大戏剧台" x-latency-ms="4592" x-speed-kbps="5402",八大戏剧台
-http://62.210.89.250:24696/?id=2879d592d7a5fe35
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AB%E5%A4%A7%E7%B2%BE%E5%BD%A9%E5%8F%B0.png" tvg-name="八大精彩台" x-latency-ms="518" x-speed-kbps="3880",八大精彩台
 http://45.192.97.170:8880/play/1329.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AB%E5%A4%A7%E7%BB%BC%E5%90%88%E5%8F%B0.png" tvg-name="八大综合台" x-latency-ms="794" x-speed-kbps="2418",八大综合台
 https://hrtv.118138.xyz/hr/5YWr5aSn57u85ZCI.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AB%E5%A4%A7%E7%BB%BC%E8%89%BA%E5%8F%B0.png" tvg-name="八大综艺台" x-latency-ms="4477" x-speed-kbps="3225",八大综艺台
-http://62.210.89.250:24696/?id=261ba01efbc24011
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AC%E8%A7%86.png" tvg-name="公视" x-latency-ms="3179" x-speed-kbps="5866",公视
-http://62.210.89.250:24696/?id=a8f6b8feac3df58a
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AC%E8%A7%86.png" tvg-name="公视" x-latency-ms="738" x-speed-kbps="2516",公视
 https://hrtv.118138.xyz/hr/5YWs6KeG.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AC%E8%A7%862.png" tvg-name="公视2" x-latency-ms="3356" x-speed-kbps="5742",公视2
-http://62.210.89.250:24696/?id=e0fe9b2bd4f471e1
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%85%AC%E8%A7%86%E6%88%8F%E5%89%A7.png" tvg-name="公视戏剧" x-latency-ms="4981" x-speed-kbps="1186",公视戏剧
-http://62.210.89.250:24696/?id=32569023c24df149
 #EXTINF:-1 group-title="地方台" tvg-id="兰溪新闻综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/兰溪新闻综合.png" tvg-name="兰溪新闻综合" x-latency-ms="3030" x-speed-kbps="1780",兰溪新闻综合
 http://l.cztvcloud.com/channels/lantian/SXlanxi1/720p.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="兴隆综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/兴隆综合.png" tvg-name="兴隆综合" x-latency-ms="710" x-speed-kbps="2588",兴隆综合
@@ -493,8 +469,6 @@ http://38.75.136.137:98/gslb/dsdqpub/gdxw.m3u8?auth=testpub
 http://38.75.136.137:98/gslb/dsdqpub/gdgg.m3u8?auth=testpub
 #EXTINF:-1 group-title="地方台" tvg-id="广东珠江" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广东珠江.png" tvg-name="广东珠江" x-latency-ms="151" x-speed-kbps="16911",广东珠江
 http://38.75.136.137:98/gslb/dsdqpub/gdzj.m3u8?auth=testpub
-#EXTINF:-1 group-title="地方台" tvg-id="广安公共" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广安公共.png" tvg-name="广安公共" x-latency-ms="1235" x-speed-kbps="2480",广安公共
-http://live1.gatv.com.cn:85/live/GGPD.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="广州综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广州综合.png" tvg-name="广州综合" x-latency-ms="1315" x-speed-kbps="2057",广州综合
 https://tencentplaybusiness.gztv.com/live/zonghes.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="广德生活" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广德生活.png" tvg-name="广德生活" x-latency-ms="5489" x-speed-kbps="2026",广德生活
@@ -503,8 +477,6 @@ https://live.gdtv.ah.cn/live/newsTV.m3u8
 http://107.150.60.122/live/gxwshd.m3u8
 #EXTINF:-1 group-title="卫视" tvg-id="广西卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广西卫视.png" tvg-name="广西卫视" x-latency-ms="185" x-speed-kbps="18365",广西卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd
-#EXTINF:-1 group-title="卫视" tvg-id="广西卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广西卫视.png" tvg-name="广西卫视" x-latency-ms="120" x-speed-kbps="4935",广西卫视
-http://198.204.228.26/live/gxwshd.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="广西国际" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广西国际.png" tvg-name="广西国际" x-latency-ms="126" x-speed-kbps="19326",广西国际
 http://198.204.228.26/live/gxgj.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="广西国际" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广西国际.png" tvg-name="广西国际" x-latency-ms="139" x-speed-kbps="19078",广西国际
@@ -593,8 +565,6 @@ http://173.208.234.146/live/lbwlwz.m3u8
 http://37.27.111.214:8080/live/6/hls.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B0%91%E8%A7%86.png" tvg-name="民视" x-latency-ms="139" x-speed-kbps="1606",民视
 http://4gtv.cnlive.club/channel/n7222a63c/index.m3u8?q=1782639885837
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B0%91%E8%A7%86%E5%BD%B1%E5%89%A7%E5%8F%B0.png" tvg-name="民视影剧台" x-latency-ms="2143" x-speed-kbps="5772",民视影剧台
-http://62.210.89.250:24696/?id=9f6bf5c055af9fb1
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B0%91%E8%A7%86%E5%BD%B1%E5%89%A7%E5%8F%B0.png" tvg-name="民视影剧台" x-latency-ms="780" x-speed-kbps="2439",民视影剧台
 https://hrtv.118138.xyz/hr/5rCR6KeG5b2x5Ymn.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E6%B0%91%E8%A7%86%E6%96%B0%E9%97%BB%E5%8F%B0.png" tvg-name="民视新闻台" x-latency-ms="472" x-resolution="1920x1080" x-speed-kbps="6100",民视新闻台
@@ -633,8 +603,6 @@ http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hewshd
 http://38.75.136.137:98/gslb/dsdqpub/hewshd.m3u8?auth=testpub
 #EXTINF:-1 group-title="卫视" tvg-id="河北卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/河北卫视.png" tvg-name="河北卫视" x-latency-ms="424" x-speed-kbps="2583",河北卫视
 http://120.76.248.139/live/bfgd/4200000108.m3u8
-#EXTINF:-1 group-title="卫视" tvg-id="河南卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/河南卫视.png" tvg-name="河南卫视" x-latency-ms="132" x-speed-kbps="23468",河南卫视
-http://107.150.60.122/live/hawshd.m3u8
 #EXTINF:-1 group-title="卫视" tvg-id="河南卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/河南卫视.png" tvg-name="河南卫视" x-latency-ms="195" x-speed-kbps="18669",河南卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hawshd
 #EXTINF:-1 group-title="地方台" tvg-id="洞头综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/洞头综合.png" tvg-name="洞头综合" x-latency-ms="1014" x-speed-kbps="1292",洞头综合
@@ -775,16 +743,10 @@ http://107.150.60.122/live/dyjc.m3u8
 http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub
 #EXTINF:-1 group-title="地方台" tvg-id="第一剧场" tvg-logo="https://www.xn--rgv465a.top/tvlogo/第一剧场.png" tvg-name="第一剧场" x-latency-ms="190" x-speed-kbps="16803",第一剧场
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dyjc
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%BA%AC%E6%9D%A5%E6%88%8F%E5%89%A7%E5%8F%B0.png" tvg-name="纬来戏剧台" x-latency-ms="3941" x-speed-kbps="3846",纬来戏剧台
-http://62.210.89.250:24696/?id=65382ca4cc0342b3
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%BA%AC%E6%9D%A5%E7%94%B5%E5%BD%B1%E5%8F%B0.png" tvg-name="纬来电影台" x-latency-ms="577" x-speed-kbps="2718",纬来电影台
 https://hrtv.118138.xyz/hr/57qs5p2l55S15b2x.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%BA%AC%E6%9D%A5%E7%B2%BE%E5%BD%A9%E5%8F%B0.png" tvg-name="纬来精彩台" x-latency-ms="312" x-speed-kbps="2232",纬来精彩台
 http://61.221.215.25:8800/hls/48/index.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%BA%AC%E6%9D%A5%E7%BB%BC%E5%90%88%E5%8F%B0.png" tvg-name="纬来综合台" x-latency-ms="3946" x-speed-kbps="1066",纬来综合台
-http://62.210.89.250:24696/?id=a7a383ea31dc308f
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%BA%AC%E6%9D%A5%E8%82%B2%E4%B9%90%E5%8F%B0.png" tvg-name="纬来育乐台" x-latency-ms="2424" x-speed-kbps="8034",纬来育乐台
-http://62.210.89.250:24696/?id=93591d02f490f58c
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E7%BB%8F%E5%85%B8%E7%94%B5%E5%BD%B1.png" tvg-name="经典电影" x-latency-ms="89" x-speed-kbps="1648",经典电影
 http://4gtv.cnlive.club/channel/n2eb7240a/index.m3u8?q=1782639885837
 #EXTINF:-1 group-title="地方台" tvg-id="缙云新闻综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/缙云新闻综合.png" tvg-name="缙云新闻综合" x-latency-ms="4626" x-speed-kbps="1273",缙云新闻综合
@@ -911,12 +873,8 @@ http://107.150.60.122/live/qhws.m3u8
 http://120.76.248.139/live/bfgd/4200000111.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="青田电视台" tvg-logo="https://tb.zbds.top/logo/青田电视台.png" tvg-name="青田电视台" x-latency-ms="533" x-speed-kbps="1719",青田电视台
 http://l.cztvcloud.com/channels/lantian/SXqingtian1/720p.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E5%8D%A1%E9%80%9A%E5%8F%B0.png" tvg-name="靖天卡通台" x-latency-ms="3864" x-speed-kbps="3690",靖天卡通台
-http://62.210.89.250:24696/?id=0821154f8149fd93
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E5%8D%A1%E9%80%9A%E5%8F%B0.png" tvg-name="靖天卡通台" x-latency-ms="133" x-speed-kbps="1529",靖天卡通台
 http://4gtv.cnlive.club/channel/3ed78a45/index.m3u8?q=1782639885837
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E6%88%8F%E5%89%A7%E5%8F%B0.png" tvg-name="靖天戏剧台" x-latency-ms="4455" x-speed-kbps="4925",靖天戏剧台
-http://62.210.89.250:24696/?id=7bb03341cdb60c9a
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E6%88%8F%E5%89%A7%E5%8F%B0.png" tvg-name="靖天戏剧台" x-latency-ms="86" x-speed-kbps="1592",靖天戏剧台
 http://4gtv.cnlive.club/channel/3f07b409/index.m3u8?q=1782639885837
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E6%98%A0%E7%94%BB.png" tvg-name="靖天映画" x-latency-ms="752" x-speed-kbps="2004",靖天映画
@@ -925,24 +883,14 @@ https://hrtv.118138.xyz/hr/6Z2W5aSp5pig55S7.m3u8
 http://4gtv.cnlive.club/channel/n610faa83/index.m3u8?q=1782639885837
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E7%94%B5%E5%BD%B1%E5%8F%B0.png" tvg-name="靖天电影台" x-latency-ms="139" x-speed-kbps="1688",靖天电影台
 http://4gtv.cnlive.club/channel/3fcf6ae8/index.m3u8?q=1782639885837
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E7%BB%BC%E5%90%88%E5%8F%B0.png" tvg-name="靖天综合台" x-latency-ms="4472" x-speed-kbps="5950",靖天综合台
-http://62.210.89.250:24696/?id=825f4877c24f8f14
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E7%BB%BC%E5%90%88%E5%8F%B0.png" tvg-name="靖天综合台" x-latency-ms="804" x-speed-kbps="2879",靖天综合台
-https://hrtv.118138.xyz/hr/6Z2W5aSp57u85ZCI.m3u8
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E7%BB%BC%E5%90%88%E5%8F%B0.png" tvg-name="靖天综合台" x-latency-ms="88" x-speed-kbps="1601",靖天综合台
 http://4gtv.cnlive.club/channel/3f6ecb92/index.m3u8?q=1782639885837
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E8%82%B2%E4%B9%90%E5%8F%B0.png" tvg-name="靖天育乐台" x-latency-ms="3687" x-speed-kbps="6358",靖天育乐台
-http://62.210.89.250:24696/?id=08610687f6f6751d
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E8%82%B2%E4%B9%90%E5%8F%B0.png" tvg-name="靖天育乐台" x-latency-ms="83" x-speed-kbps="1718",靖天育乐台
 http://4gtv.cnlive.club/channel/3f7d0a6e/index.m3u8?q=1782639885837
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E8%B5%84%E8%AE%AF%E5%8F%B0.png" tvg-name="靖天资讯台" x-latency-ms="3310" x-speed-kbps="6429",靖天资讯台
-http://62.210.89.250:24696/?id=52f5bfe85f479260
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E5%A4%A9%E8%B5%84%E8%AE%AF%E5%8F%B0.png" tvg-name="靖天资讯台" x-latency-ms="89" x-speed-kbps="1665",靖天资讯台
 http://4gtv.cnlive.club/channel/3fae463b/index.m3u8?q=1782639885837
 #EXTINF:-1 group-title="地方台" tvg-id="靖宇" tvg-logo="https://tb.zbds.top/logo/靖宇.png" tvg-name="靖宇" x-latency-ms="971" x-speed-kbps="1181",靖宇
 http://stream8.jlntv.cn/jytv/sd/live.m3u8?zjild
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E6%B4%8B%E6%88%8F%E5%89%A7%E5%8F%B0.png" tvg-name="靖洋戏剧台" x-latency-ms="4043" x-speed-kbps="7393",靖洋戏剧台
-http://62.210.89.250:24696/?id=ecd7b147502db4a5
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%9D%96%E6%B4%8B%E6%88%8F%E5%89%A7%E5%8F%B0.png" tvg-name="靖洋戏剧台" x-latency-ms="96" x-speed-kbps="1716",靖洋戏剧台
 http://4gtv.cnlive.club/channel/48117ce7/index.m3u8?q=1782639885837
 #EXTINF:-1 group-title="地方台" tvg-id="音乐欣赏" tvg-logo="https://tb.zbds.top/logo/音乐欣赏.png" tvg-name="音乐欣赏" x-latency-ms="314" x-speed-kbps="2235",音乐欣赏
@@ -983,8 +931,6 @@ http://stream8.jlntv.cn/ljtv/sd/live.m3u8?zjild
 http://cdn.qd.je/163189.php?id=lhox
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%BE%99%E5%8D%8E%E5%81%B6%E5%83%8F.png" tvg-name="龙华偶像" x-latency-ms="64" x-speed-kbps="10412",龙华偶像
 http://cdn5.163189.xyz/163189/lhox
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%BE%99%E5%8D%8E%E5%BD%B1%E5%89%A7.png" tvg-name="龙华影剧" x-latency-ms="2444" x-speed-kbps="5773",龙华影剧
-http://62.210.89.250:24696/?id=a7126372a893a9fc
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%BE%99%E5%8D%8E%E6%88%8F%E5%89%A7.png" tvg-name="龙华戏剧" x-latency-ms="54" x-speed-kbps="8993",龙华戏剧
 http://cdn5.163189.xyz/163189/lhxj
 #EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%BE%99%E5%8D%8E%E6%B4%8B%E7%89%87.png" tvg-name="龙华洋片" x-latency-ms="44" x-speed-kbps="10549",龙华洋片
@@ -997,5 +943,3 @@ http://cdn5.163189.xyz/163189/lhjd
 http://l.cztvcloud.com/channels/lantian/SXlongquan1/720p.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="龙游生活娱乐" tvg-logo="https://livecdn.zbds.org/logo/龙游生活娱乐.png" tvg-name="龙游生活娱乐" x-latency-ms="3732" x-speed-kbps="1003",龙游生活娱乐
 https://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8
-#EXTINF:-1 group-title="地方台" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E9%BE%99%E7%A5%A5%E6%97%B6%E4%BB%A3.png" tvg-name="龙祥时代" x-latency-ms="952" x-speed-kbps="2433",龙祥时代
-https://hrtv.118138.xyz/hr/6b6Z56Wl5pe25Luj.m3u8
