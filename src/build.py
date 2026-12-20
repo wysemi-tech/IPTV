@@ -219,6 +219,55 @@ def parse_m3u(text: str) -> List[Entry]:
     return entries
 
 
+# Channel alias table borrowed from Guovin/iptv-api (config/alias.txt):
+# main name,alias1,alias2,... with optional re: regex aliases.
+ALIAS_FILE = Path(__file__).resolve().parent.parent / "config" / "alias.txt"
+EPG_URL = "https://epg.112114.xyz/pp.xml.gz"
+_ALIAS_MAP = None
+_ALIAS_REGEX = None
+
+
+def _load_aliases():
+    global _ALIAS_MAP, _ALIAS_REGEX
+    if _ALIAS_MAP is not None:
+        return _ALIAS_MAP, _ALIAS_REGEX
+    mapping, regexes = {}, []
+    try:
+        lines = ALIAS_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [part.strip() for part in line.split(",")]
+        if len(parts) < 2:
+            continue
+        main = parts[0]
+        mapping[main.casefold()] = main
+        for alias in parts[1:]:
+            if alias.startswith("re:"):
+                try:
+                    regexes.append((re.compile(alias[3:]), main))
+                except re.error:
+                    continue
+            elif alias:
+                mapping[alias.casefold()] = main
+    _ALIAS_MAP, _ALIAS_REGEX = mapping, regexes
+    return mapping, regexes
+
+
+def canonical_name(name: str) -> str:
+    mapping, regexes = _load_aliases()
+    hit = mapping.get(name.strip().casefold())
+    if hit:
+        return hit
+    for pattern, main in regexes:
+        if pattern.match(name.strip()):
+            return main
+    return name
+
+
 def normalized_name(name: str) -> str:
     value = name.casefold().replace("中央电视台", "cctv").replace("央视", "cctv")
     value = re.sub(r"(?:高清|超清|蓝光|标清|频道|台|hd|fhd|uhd|4k|8k)", "", value)
@@ -326,7 +375,7 @@ def aggregate(playlists: Iterable[str]) -> List[Entry]:
             if not is_mainland(entry):
                 continue
             attrs = entry.attr_dict()
-            name = clean_name(entry.name)
+            name = canonical_name(clean_name(entry.name))
             url = entry.url.strip()
             pair = (normalized_name(name), url)
             if url in seen_urls or pair in seen_pairs:
@@ -340,6 +389,8 @@ def aggregate(playlists: Iterable[str]) -> List[Entry]:
                 if key in {"tvg-id", "tvg-name", "tvg-logo"} and value
             }
             kept["group-title"] = group
+            kept["tvg-id"] = name
+            kept["tvg-name"] = name
             result.append(Entry(name=name, url=url, attrs=tuple(sorted(kept.items()))))
     return sorted(
         result,
@@ -351,7 +402,7 @@ def aggregate(playlists: Iterable[str]) -> List[Entry]:
 
 
 def render(entries: Sequence[Entry]) -> str:
-    lines = ["#EXTM3U"]
+    lines = ['#EXTM3U x-tvg-url="{}"'.format(EPG_URL)]
     for entry in entries:
         attributes = " ".join(
             '{}="{}"'.format(key, value.replace('"', "'")) for key, value in entry.attrs
