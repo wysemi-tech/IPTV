@@ -587,7 +587,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("dist/china.m3u8"))
     parser.add_argument("--timeout", type=int, default=5)
     parser.add_argument("--workers", type=int, default=48)
-    parser.add_argument("--per-channel", type=int, default=3)
+    parser.add_argument("--per-channel", type=int, default=1)
     parser.add_argument("--candidate-limit", type=int, default=4)
     parser.add_argument("--min-speed-kbps", type=int, default=1000)
     parser.add_argument("--min-retention-ratio", type=float, default=0.5)
