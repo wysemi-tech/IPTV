@@ -25,7 +25,7 @@ SPACE_RE = re.compile(r"\s+")
 BLOCKED_TEXT = (
     "香港", "澳门", "澳門", "台湾", "台灣", "凤凰", "鳳凰", "翡翠", "明珠",
     "tvb", "viutv", "rthk", "hktv", "澳门", "macao", "macau", "taiwan",
-    "hong kong", "adult", "xxx", "成人", "购物", "購物", "导购", "測試", "测试",
+    "hong kong", "voa", "supreme master", "pet club", "adult", "xxx", "成人", "购物", "購物", "导购", "測試", "测试",
     "韩国", "日本", "美国", "英国", "法国", "德国", "俄罗斯", "海外",
     "nhk", "abn china", "angel tv", "ando tv", "tv brics",
     "更新时间", "维护时间", "维护内容", "温馨提示", "免费订阅", "请勿贩卖",
@@ -37,7 +37,7 @@ BLOCKED_TEXT = (
     "tvbs", "set tv", "ebc", "cti tv", "gala tv", "pts", "ftv", "videoland",
 )
 
-BLOCKED_NAMES = {"j2", "cna", "home plus"}
+BLOCKED_NAMES = {"j2", "cna", "home plus", "pet club", "supreme master", "voa tv china", "voa tv china (1080p)"}
 
 GROUP_ORDER = {
     "央视": 0,
