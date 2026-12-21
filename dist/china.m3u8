@@ -81,12 +81,6 @@ http://192.151.150.154/live/hnyl.m3u8
 https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036
 #EXTINF:-1 group-title="地方台" tvg-id="Nei Monggol TV (960p)" tvg-logo="https://i.imgur.com/WeugJBE.png" tvg-name="Nei Monggol TV (960p)" x-latency-ms="1445" x-resolution="1280x960" x-speed-kbps="1824",Nei Monggol TV (960p)
 https://cdn4.skygo.mn/live/disk1/NeigMGL/HLSv3-FTA/NeigMGL.m3u8
-#EXTINF:-1 group-title="地方台" tvg-id="Pet Club" tvg-logo="https://i.imgur.com/ykPNNwQ.png" tvg-name="Pet Club" x-latency-ms="993" x-resolution="1920x1080" x-speed-kbps="2589",Pet Club
-https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-petclub-samsungnz/playlist.m3u8
-#EXTINF:-1 group-title="地方台" tvg-id="Supreme Master" tvg-logo="https://i.imgur.com/kFMHayP.png" tvg-name="Supreme Master" x-latency-ms="230" x-resolution="1280x720" x-speed-kbps="7586",Supreme Master
-https://lbs-us1.suprememastertv.com/720p.m3u8
-#EXTINF:-1 group-title="地方台" tvg-id="VoA TV China (1080p)" tvg-logo="https://i.imgur.com/XCTZkoq.png" tvg-name="VoA TV China (1080p)" x-latency-ms="194" x-resolution="1920x1080" x-speed-kbps="10505",VoA TV China (1080p)
-https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="Xiamen Star TV China" tvg-logo="https://i.imgur.com/vDwOXvz.png" tvg-name="Xiamen Star TV China" x-latency-ms="600" x-speed-kbps="2218",Xiamen Star TV China
 http://ip1.xiaomidadi.cn:8004/pull/7PXtTuHrH6KsOblC/hls.m3u8
 #EXTINF:-1 group-title="地方台" tvg-id="Xinjiang TV 5" tvg-logo="https://i.imgur.com/PARupWK.png" tvg-name="Xinjiang TV 5" x-latency-ms="659" x-speed-kbps="1920",Xinjiang TV 5
