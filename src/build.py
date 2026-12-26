@@ -25,7 +25,7 @@ SPACE_RE = re.compile(r"\s+")
 BLOCKED_TEXT = (
     "香港", "澳门", "澳門", "台湾", "台灣", "凤凰", "鳳凰", "翡翠", "明珠",
     "tvb", "viutv", "rthk", "hktv", "澳门", "macao", "macau", "taiwan",
-    "hong kong", "voa", "supreme master", "pet club", "adult", "xxx", "成人", "购物", "購物", "导购", "測試", "测试",
+    "hong kong", "geo-blocked", "voa", "supreme master", "pet club", "adult", "xxx", "成人", "购物", "購物", "导购", "測試", "测试",
     "韩国", "日本", "美国", "英国", "法国", "德国", "俄罗斯", "海外",
     "nhk", "abn china", "angel tv", "ando tv", "tv brics",
     "更新时间", "维护时间", "维护内容", "温馨提示", "免费订阅", "请勿贩卖",
@@ -87,10 +87,83 @@ def _get_bytes(url: str, timeout: int, limit: int = 512 * 1024) -> Tuple[bytes, 
     return body, final_url, max(time.monotonic() - started, 0.001)
 
 
+# MPEG-TS stream_type values for video codecs many TVs cannot decode in HLS.
+TS_VIDEO_STREAM_TYPES = {0x01, 0x02, 0x10, 0x1B, 0x24, 0x42, 0xD1, 0xEA}
+TS_BAD_VIDEO_STREAM_TYPES = {0x24}  # HEVC; AV1/VP9 arrive as private streams below
+TS_BAD_REGISTRATIONS = {b"AV01", b"VP09", b"HVC1", b"HEV1"}
+
+
+def ts_stream_types(segment: bytes):
+    """Return (stream_types, registration_ids) from the first PMT in a TS segment.
+
+    Direct media playlists carry no CODECS declaration, so HEVC and
+    audio-only streams slipped past the master-playlist check. Parsing the
+    PAT/PMT catches both. Returns (None, set()) when no PMT is present in
+    the sampled bytes, in which case the caller must not reject the stream.
+    """
+    pmt_pids = set()
+    packet = 188
+    for offset in range(0, len(segment) - packet + 1, packet):
+        pkt = segment[offset:offset + packet]
+        if pkt[0] != 0x47:
+            continue
+        payload_start = bool(pkt[1] & 0x40)
+        pid = ((pkt[1] & 0x1F) << 8) | pkt[2]
+        adaptation = (pkt[3] >> 4) & 0x3
+        pos = 4
+        if adaptation in (2, 3):
+            pos += 1 + pkt[4]
+        if adaptation == 2 or pos >= packet:
+            continue
+        payload = pkt[pos:]
+        if not payload_start:
+            continue
+        if not payload:
+            continue
+        pointer = payload[0]
+        if pointer + 1 >= len(payload):
+            continue
+        section = payload[1 + pointer:]
+        if len(section) < 12 or section[0] not in (0x00, 0x02):
+            continue
+        section_length = ((section[1] & 0x0F) << 8) | section[2]
+        section = section[:3 + section_length]
+        if section[0] == 0x00:  # PAT
+            body = section[8:-4]
+            for i in range(0, len(body) - 3, 4):
+                program = (body[i] << 8) | body[i + 1]
+                if program:
+                    pmt_pids.add(((body[i + 2] & 0x1F) << 8) | body[i + 3])
+        elif pid in pmt_pids or not pmt_pids:  # PMT
+            if len(section) < 16:
+                continue
+            program_info_length = ((section[10] & 0x0F) << 8) | section[11]
+            pos2 = 12 + program_info_length
+            types = set()
+            registrations = set()
+            while pos2 + 5 <= len(section) - 4:
+                stream_type = section[pos2]
+                es_info_length = ((section[pos2 + 3] & 0x0F) << 8) | section[pos2 + 4]
+                descriptors = section[pos2 + 5:pos2 + 5 + es_info_length]
+                dpos = 0
+                while dpos + 2 <= len(descriptors):
+                    tag, dlen = descriptors[dpos], descriptors[dpos + 1]
+                    if tag == 0x05 and dlen >= 4:
+                        registrations.add(descriptors[dpos + 2:dpos + 6])
+                    dpos += 2 + dlen
+                types.add(stream_type)
+                pos2 += 5 + es_info_length
+            if types:
+                return types, registrations
+    return None, set()
+
+
 def probe_stream(url: str, timeout: int = 8, min_speed_kbps: int = 1000) -> ProbeResult:
     query_keys = {key.casefold() for key, _ in parse_qsl(urlsplit(url).query, keep_blank_values=True)}
     if query_keys & EXPIRING_QUERY_KEYS:
         return ProbeResult(False, url, reason="包含临时签名参数")
+    if "/memfs/" in urlsplit(url).path.casefold():
+        return ProbeResult(False, url, reason="临时转流地址(memfs)会过期")
     try:
         payload, final_url, playlist_seconds = _get_bytes(url, timeout)
         text = decode_payload(payload)
@@ -147,6 +220,13 @@ def probe_stream(url: str, timeout: int = 8, min_speed_kbps: int = 1000) -> Prob
             is_fmp4 = len(segment) > 8 and segment[4:8] in (b"ftyp", b"styp", b"moof")
             if not (is_ts or is_fmp4):
                 return ProbeResult(False, final_url, reason="媒体分片不是 TS/fMP4")
+            if is_ts:
+                types, registrations = ts_stream_types(segment)
+                if types is not None:
+                    if types & TS_BAD_VIDEO_STREAM_TYPES or registrations & TS_BAD_REGISTRATIONS:
+                        return ProbeResult(False, final_url, reason="视频编码电视不兼容(HEVC/AV1/VP9)")
+                    if not types & TS_VIDEO_STREAM_TYPES:
+                        return ProbeResult(False, final_url, reason="无视频流(纯音频)")
             downloaded += len(segment)
             segment_seconds += elapsed
         speed_kbps = round(downloaded * 8 / max(segment_seconds, 0.001) / 1000)
@@ -376,6 +456,8 @@ def aggregate(playlists: Iterable[str]) -> List[Entry]:
                 continue
             attrs = entry.attr_dict()
             name = canonical_name(clean_name(entry.name))
+            if not is_mainland(Entry(name=name, url=entry.url, attrs=entry.attrs)):
+                continue  # alias rename must not smuggle blocked channels back in
             url = entry.url.strip()
             pair = (normalized_name(name), url)
             if url in seen_urls or pair in seen_pairs:
@@ -418,6 +500,12 @@ def _probe_candidates(
 ) -> List[VerifiedEntry]:
     candidates: List[Entry] = []
     counts: Dict[str, int] = {}
+    # HTTPS first: some TVs/players block plain-http HLS, and the candidate
+    # cap would otherwise keep whichever sources happened to come first.
+    entries = sorted(
+        entries,
+        key=lambda e: 0 if e.url.casefold().startswith("https://") else 1,
+    )
     for entry in entries:
         if not entry.url.casefold().startswith(("http://", "https://")):
             continue
@@ -549,7 +637,20 @@ def build(
     if not entries:
         raise RuntimeError("过滤后没有可写入的中国大陆频道")
     verified = _probe_candidates(entries, timeout, workers, candidate_limit, min_speed_kbps)
-    selected = recheck_freshness(select_verified(verified, per_channel=per_channel), timeout, workers)
+    # Freshness-check backups too, then trim: if the fastest source stops
+    # advancing, the next verified source for that channel takes its place
+    # instead of the channel disappearing until the next scheduled build.
+    pooled = recheck_freshness(
+        select_verified(verified, per_channel=max(per_channel, 3)), timeout, workers
+    )
+    selected = []
+    per_channel_counts: Dict[str, int] = {}
+    for item in pooled:
+        key = channel_key(item.entry.name)
+        if per_channel_counts.get(key, 0) >= per_channel:
+            continue
+        per_channel_counts[key] = per_channel_counts.get(key, 0) + 1
+        selected.append(item)
     if not selected:
         raise RuntimeError("没有直播源通过连续媒体分片验证")
     rendered_entries = [_entry_with_quality(item) for item in selected]
